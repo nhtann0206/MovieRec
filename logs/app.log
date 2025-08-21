@@ -1,0 +1,421 @@
+2025-08-18 11:24:56,944 - backend.database.connection - INFO - Database engine created successfully
+2025-08-18 11:24:57,360 - __main__ - INFO - Initializing database...
+2025-08-18 11:24:57,397 - backend.database.connection - INFO - Database tables created successfully
+2025-08-18 11:24:57,397 - __main__ - INFO - Database initialization completed
+2025-08-18 11:24:57,397 - __main__ - INFO - Starting API server on port 8000...
+2025-08-18 11:25:15,951 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.1725s with status 200
+2025-08-18 11:25:16,039 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0854s with status 200
+2025-08-18 11:25:16,042 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-18 11:25:16,044 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0059s with status 200
+2025-08-18 11:25:16,048 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-18 11:25:16,071 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-18 11:25:16,073 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0273s with status 200
+2025-08-18 11:25:16,073 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0273s with status 200
+2025-08-18 11:25:16,099 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-18 11:25:16,101 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0251s with status 200
+2025-08-18 11:25:24,473 - backend.api.main - INFO - OPTIONS /api/v1/movies/search completed in 0.0011s with status 200
+2025-08-18 11:25:24,488 - backend.embeddings.embedder - INFO - Getting embedding using Gemini model: embedding-001
+2025-08-18 11:25:25,691 - backend.embeddings.embedder - INFO - Received embedding with dimension: 768
+2025-08-18 11:25:25,702 - backend.embeddings.vector_store - INFO - Search vector dimension: 768
+2025-08-18 11:25:25,706 - backend.embeddings.vector_store - WARNING - Dimension check failed, proceeding anyway: (psycopg2.errors.CannotCoerce) cannot cast type vector to double precision[]
+LINE 3: ...          SELECT cardinality(description_embedding::float[])...
+                                                             ^
+
+[SQL: 
+                    SELECT embedding_dimension FROM (
+                        SELECT cardinality(description_embedding::float[]) as embedding_dimension 
+                        FROM movies 
+                        WHERE description_embedding IS NOT NULL
+                        LIMIT 1
+                    ) as dims
+                ]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-08-18 11:25:25,708 - backend.embeddings.vector_store - ERROR - Vector search failed, falling back to genre-based search: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: 
+                SELECT movie_id
+                FROM movies
+           
+2025-08-18 11:25:25,709 - backend.embeddings.vector_store - ERROR - Error in fallback search: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SAVEPOINT fallback_search]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:25,710 - backend.embeddings.vector_store - ERROR - Last resort fallback also failed: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SAVEPOINT last_resort_search]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:25,716 - backend.database.crud - ERROR - Error searching movies: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SELECT movies.movie_id AS movies_movie_id, movies.tmdb_id AS movies_tmdb_id, movies.title AS movies_title, movies.description AS movies_description, movies.poster_url AS movies_poster_url, movies.trailer_youtube_id AS movies_trailer_youtube_id, movies.release_year AS movies_release_year, movies.rating AS movies_rating, movies.director AS movies_director, movies.description_embedding AS movies_description_embedding 
+FROM movies 
+WHERE (movies.title ILIKE %(title_1)s OR movies.description ILIKE %(description_1)s) AND movies.title NOT ILIKE %(title_2)s AND movies.title NOT ILIKE %(title_3)s AND movies.title NOT ILIKE %(title_4)s AND movies.title NOT ILIKE %(title_5)s AND movies.title NOT ILIKE %(title_6)s ORDER BY movies.rating DESC 
+ LIMIT %(param_1)s OFFSET %(param_2)s]
+[parameters: {'title_1': '%Kimetsu%', 'description_1': '%Kimetsu%', 'title_2': '%xxx%', 'title_3': '%porn%', 'title_4': '%adult%', 'title_5': '%erotic%', 'title_6': '%sex%', 'param_1': 20, 'param_2': 0}]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:25,718 - backend.api.main - INFO - POST /api/v1/movies/search completed in 1.2411s with status 200
+2025-08-18 11:25:26,767 - backend.embeddings.embedder - INFO - Getting embedding using Gemini model: embedding-001
+2025-08-18 11:25:27,346 - backend.embeddings.embedder - INFO - Received embedding with dimension: 768
+2025-08-18 11:25:27,351 - backend.embeddings.vector_store - INFO - Search vector dimension: 768
+2025-08-18 11:25:27,353 - backend.embeddings.vector_store - WARNING - Dimension check failed, proceeding anyway: (psycopg2.errors.CannotCoerce) cannot cast type vector to double precision[]
+LINE 3: ...          SELECT cardinality(description_embedding::float[])...
+                                                             ^
+
+[SQL: 
+                    SELECT embedding_dimension FROM (
+                        SELECT cardinality(description_embedding::float[]) as embedding_dimension 
+                        FROM movies 
+                        WHERE description_embedding IS NOT NULL
+                        LIMIT 1
+                    ) as dims
+                ]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-08-18 11:25:27,354 - backend.embeddings.vector_store - ERROR - Vector search failed, falling back to genre-based search: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: 
+                SELECT movie_id
+                FROM movies
+           
+2025-08-18 11:25:27,355 - backend.embeddings.vector_store - ERROR - Error in fallback search: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SAVEPOINT fallback_search]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:27,355 - backend.embeddings.vector_store - ERROR - Last resort fallback also failed: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SAVEPOINT last_resort_search]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:27,357 - backend.database.crud - ERROR - Error searching movies: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SELECT movies.movie_id AS movies_movie_id, movies.tmdb_id AS movies_tmdb_id, movies.title AS movies_title, movies.description AS movies_description, movies.poster_url AS movies_poster_url, movies.trailer_youtube_id AS movies_trailer_youtube_id, movies.release_year AS movies_release_year, movies.rating AS movies_rating, movies.director AS movies_director, movies.description_embedding AS movies_description_embedding 
+FROM movies 
+WHERE (movies.title ILIKE %(title_1)s OR movies.description ILIKE %(description_1)s) AND movies.title NOT ILIKE %(title_2)s AND movies.title NOT ILIKE %(title_3)s AND movies.title NOT ILIKE %(title_4)s AND movies.title NOT ILIKE %(title_5)s AND movies.title NOT ILIKE %(title_6)s ORDER BY movies.rating DESC 
+ LIMIT %(param_1)s OFFSET %(param_2)s]
+[parameters: {'title_1': '%Kimets%', 'description_1': '%Kimets%', 'title_2': '%xxx%', 'title_3': '%porn%', 'title_4': '%adult%', 'title_5': '%erotic%', 'title_6': '%sex%', 'param_1': 20, 'param_2': 0}]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:27,358 - backend.api.main - INFO - POST /api/v1/movies/search completed in 0.5924s with status 200
+2025-08-18 11:25:29,315 - backend.embeddings.embedder - INFO - Getting embedding using Gemini model: embedding-001
+2025-08-18 11:25:29,976 - backend.embeddings.embedder - INFO - Received embedding with dimension: 768
+2025-08-18 11:25:29,979 - backend.embeddings.vector_store - INFO - Search vector dimension: 768
+2025-08-18 11:25:29,980 - backend.embeddings.vector_store - WARNING - Dimension check failed, proceeding anyway: (psycopg2.errors.CannotCoerce) cannot cast type vector to double precision[]
+LINE 3: ...          SELECT cardinality(description_embedding::float[])...
+                                                             ^
+
+[SQL: 
+                    SELECT embedding_dimension FROM (
+                        SELECT cardinality(description_embedding::float[]) as embedding_dimension 
+                        FROM movies 
+                        WHERE description_embedding IS NOT NULL
+                        LIMIT 1
+                    ) as dims
+                ]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-08-18 11:25:29,981 - backend.embeddings.vector_store - ERROR - Vector search failed, falling back to genre-based search: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: 
+                SELECT movie_id
+                FROM movies
+           
+2025-08-18 11:25:29,981 - backend.embeddings.vector_store - ERROR - Error in fallback search: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SAVEPOINT fallback_search]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:29,982 - backend.embeddings.vector_store - ERROR - Last resort fallback also failed: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SAVEPOINT last_resort_search]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:29,985 - backend.database.crud - ERROR - Error searching movies: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SELECT movies.movie_id AS movies_movie_id, movies.tmdb_id AS movies_tmdb_id, movies.title AS movies_title, movies.description AS movies_description, movies.poster_url AS movies_poster_url, movies.trailer_youtube_id AS movies_trailer_youtube_id, movies.release_year AS movies_release_year, movies.rating AS movies_rating, movies.director AS movies_director, movies.description_embedding AS movies_description_embedding 
+FROM movies 
+WHERE (movies.title ILIKE %(title_1)s OR movies.description ILIKE %(description_1)s) AND movies.title NOT ILIKE %(title_2)s AND movies.title NOT ILIKE %(title_3)s AND movies.title NOT ILIKE %(title_4)s AND movies.title NOT ILIKE %(title_5)s AND movies.title NOT ILIKE %(title_6)s ORDER BY movies.rating DESC 
+ LIMIT %(param_1)s OFFSET %(param_2)s]
+[parameters: {'title_1': '%Super%', 'description_1': '%Super%', 'title_2': '%xxx%', 'title_3': '%porn%', 'title_4': '%adult%', 'title_5': '%erotic%', 'title_6': '%sex%', 'param_1': 20, 'param_2': 0}]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:29,987 - backend.api.main - INFO - POST /api/v1/movies/search completed in 0.6734s with status 200
+2025-08-18 11:25:30,925 - backend.embeddings.embedder - INFO - Getting embedding using Gemini model: embedding-001
+2025-08-18 11:25:31,442 - backend.embeddings.embedder - INFO - Received embedding with dimension: 768
+2025-08-18 11:25:31,445 - backend.embeddings.vector_store - INFO - Search vector dimension: 768
+2025-08-18 11:25:31,446 - backend.embeddings.vector_store - WARNING - Dimension check failed, proceeding anyway: (psycopg2.errors.CannotCoerce) cannot cast type vector to double precision[]
+LINE 3: ...          SELECT cardinality(description_embedding::float[])...
+                                                             ^
+
+[SQL: 
+                    SELECT embedding_dimension FROM (
+                        SELECT cardinality(description_embedding::float[]) as embedding_dimension 
+                        FROM movies 
+                        WHERE description_embedding IS NOT NULL
+                        LIMIT 1
+                    ) as dims
+                ]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-08-18 11:25:31,447 - backend.embeddings.vector_store - ERROR - Vector search failed, falling back to genre-based search: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: 
+                SELECT movie_id
+                FROM movies
+           
+2025-08-18 11:25:31,448 - backend.embeddings.vector_store - ERROR - Error in fallback search: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SAVEPOINT fallback_search]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:31,448 - backend.embeddings.vector_store - ERROR - Last resort fallback also failed: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SAVEPOINT last_resort_search]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:31,451 - backend.database.crud - ERROR - Error searching movies: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+[SQL: SELECT movies.movie_id AS movies_movie_id, movies.tmdb_id AS movies_tmdb_id, movies.title AS movies_title, movies.description AS movies_description, movies.poster_url AS movies_poster_url, movies.trailer_youtube_id AS movies_trailer_youtube_id, movies.release_year AS movies_release_year, movies.rating AS movies_rating, movies.director AS movies_director, movies.description_embedding AS movies_description_embedding 
+FROM movies 
+WHERE (movies.title ILIKE %(title_1)s OR movies.description ILIKE %(description_1)s) AND movies.title NOT ILIKE %(title_2)s AND movies.title NOT ILIKE %(title_3)s AND movies.title NOT ILIKE %(title_4)s AND movies.title NOT ILIKE %(title_5)s AND movies.title NOT ILIKE %(title_6)s ORDER BY movies.rating DESC 
+ LIMIT %(param_1)s OFFSET %(param_2)s]
+[parameters: {'title_1': '%Supe%', 'description_1': '%Supe%', 'title_2': '%xxx%', 'title_3': '%porn%', 'title_4': '%adult%', 'title_5': '%erotic%', 'title_6': '%sex%', 'param_1': 20, 'param_2': 0}]
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-08-18 11:25:31,452 - backend.api.main - INFO - POST /api/v1/movies/search completed in 0.5287s with status 200
+2025-08-18 11:37:54,209 - backend.database.connection - INFO - Database engine created successfully
+2025-08-18 11:37:54,695 - __main__ - INFO - Initializing database...
+2025-08-18 11:37:54,740 - backend.database.connection - INFO - Database tables created successfully
+2025-08-18 11:37:54,740 - __main__ - INFO - Database initialization completed
+2025-08-18 11:37:54,741 - __main__ - INFO - Starting API server on port 8000...
+2025-08-18 11:38:13,618 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.1509s with status 200
+2025-08-18 11:38:13,626 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0054s with status 200
+2025-08-18 11:38:13,631 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-18 11:38:13,635 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0094s with status 200
+2025-08-18 11:38:13,638 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-18 11:38:13,641 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-18 11:38:13,642 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0060s with status 200
+2025-08-18 11:38:13,643 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0037s with status 200
+2025-08-18 11:38:13,647 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-18 11:38:13,649 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0044s with status 200
+2025-08-18 11:38:16,358 - backend.api.main - INFO - GET /api/v1/health completed in 0.0007s with status 307
+2025-08-18 11:38:16,363 - backend.api.endpoints.health - INFO - Health check endpoint called
+2025-08-18 11:38:16,363 - backend.api.main - INFO - GET /api/v1/health completed in 0.0019s with status 307
+2025-08-18 11:38:16,364 - backend.api.main - INFO - GET /api/v1/health/ completed in 0.0016s with status 200
+2025-08-18 11:38:16,366 - backend.api.endpoints.health - INFO - Health check endpoint called
+2025-08-18 11:38:16,367 - backend.api.main - INFO - GET /api/v1/health/ completed in 0.0012s with status 200
+2025-08-18 11:38:16,367 - backend.api.endpoints.health - INFO - Debug endpoint called
+2025-08-18 11:38:16,452 - backend.api.main - INFO - GET /api/v1/health/debug completed in 0.0856s with status 200
+2025-08-18 11:38:16,455 - backend.api.endpoints.health - INFO - Debug endpoint called
+2025-08-18 11:38:16,455 - backend.api.main - INFO - GET /api/v1/health/debug completed in 0.0004s with status 200
+2025-08-18 11:38:16,456 - backend.api.main - INFO - GET /api/v1/health completed in 0.0003s with status 307
+2025-08-18 11:38:16,459 - backend.api.endpoints.health - INFO - Health check endpoint called
+2025-08-18 11:38:16,459 - backend.api.main - INFO - GET /api/v1/health completed in 0.0006s with status 307
+2025-08-18 11:38:16,459 - backend.api.main - INFO - GET /api/v1/health/ completed in 0.0006s with status 200
+2025-08-18 11:38:16,460 - backend.api.endpoints.health - INFO - Health check endpoint called
+2025-08-18 11:38:16,460 - backend.api.main - INFO - GET /api/v1/health/ completed in 0.0003s with status 200
+2025-08-18 11:38:16,461 - backend.api.endpoints.health - INFO - Debug endpoint called
+2025-08-18 11:38:16,461 - backend.api.main - INFO - GET /api/v1/health/debug completed in 0.0003s with status 200
+2025-08-18 11:38:16,463 - backend.api.endpoints.health - INFO - Debug endpoint called
+2025-08-18 11:38:16,464 - backend.api.main - INFO - GET /api/v1/health/debug completed in 0.0009s with status 200
+2025-08-18 11:38:16,469 - backend.api.main - INFO - GET /api/v1/movies/ completed in 0.0062s with status 200
+2025-08-18 11:38:16,490 - backend.api.main - INFO - GET /api/v1/movies/ completed in 0.0194s with status 200
+2025-08-18 11:38:16,491 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0198s with status 200
+2025-08-18 11:38:16,497 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0049s with status 200
+2025-08-18 11:38:19,516 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0231s with status 200
+2025-08-18 11:38:19,542 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-18 11:38:19,546 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0159s with status 200
+2025-08-18 11:38:19,551 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0183s with status 200
+2025-08-18 11:38:19,559 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-18 11:38:19,561 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-18 11:38:19,565 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0083s with status 200
+2025-08-18 11:38:19,567 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0106s with status 200
+2025-08-18 11:38:19,571 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-18 11:38:19,573 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0034s with status 200
+2025-08-19 15:20:58,610 - backend.database.connection - INFO - Database engine created successfully
+2025-08-19 15:20:59,192 - __main__ - INFO - Initializing database...
+2025-08-19 15:20:59,276 - backend.database.connection - INFO - Database tables created successfully
+2025-08-19 15:20:59,276 - __main__ - INFO - Database initialization completed
+2025-08-19 15:20:59,276 - __main__ - INFO - Starting API server on port 8000...
+2025-08-19 15:21:17,609 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.1095s with status 200
+2025-08-19 15:21:17,620 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0052s with status 200
+2025-08-19 15:21:17,630 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:21:17,632 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0132s with status 200
+2025-08-19 15:21:17,639 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:21:17,642 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:21:17,645 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0080s with status 200
+2025-08-19 15:21:17,649 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0084s with status 200
+2025-08-19 15:21:17,656 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:21:17,661 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0070s with status 200
+2025-08-19 15:21:20,992 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0100s with status 200
+2025-08-19 15:21:20,999 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:21:21,006 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0102s with status 200
+2025-08-19 15:21:21,093 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0875s with status 200
+2025-08-19 15:21:21,098 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:21:21,100 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0043s with status 200
+2025-08-19 15:21:21,107 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:21:21,109 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0037s with status 200
+2025-08-19 15:21:21,120 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:21:21,123 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0055s with status 200
+2025-08-19 15:21:22,153 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0520s with status 200
+2025-08-19 15:21:22,153 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0523s with status 200
+2025-08-19 15:21:22,158 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:21:22,161 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:21:22,163 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0063s with status 200
+2025-08-19 15:21:22,163 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0064s with status 200
+2025-08-19 15:21:22,168 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:21:22,169 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0031s with status 200
+2025-08-19 15:21:22,172 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:21:22,173 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0032s with status 200
+2025-08-19 15:21:23,769 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0224s with status 200
+2025-08-19 15:21:23,778 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0068s with status 200
+2025-08-19 15:21:23,780 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:21:23,783 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0053s with status 200
+2025-08-19 15:21:23,787 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:21:23,790 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:21:23,791 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0068s with status 200
+2025-08-19 15:21:23,793 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0069s with status 200
+2025-08-19 15:21:23,797 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:21:23,799 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0039s with status 200
+2025-08-19 15:23:13,459 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0402s with status 200
+2025-08-19 15:23:13,525 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:23:13,525 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0615s with status 200
+2025-08-19 15:23:13,526 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0039s with status 200
+2025-08-19 15:23:13,530 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:23:13,533 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:23:13,533 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0049s with status 200
+2025-08-19 15:23:13,534 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0029s with status 200
+2025-08-19 15:23:13,538 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:23:13,539 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0026s with status 200
+2025-08-19 15:52:33,286 - backend.database.connection - INFO - Database engine created successfully
+2025-08-19 15:52:33,782 - __main__ - INFO - Initializing database...
+2025-08-19 15:52:33,892 - backend.database.connection - INFO - Database tables created successfully
+2025-08-19 15:52:33,892 - __main__ - INFO - Database initialization completed
+2025-08-19 15:52:33,893 - __main__ - INFO - Starting API server on port 8000...
+2025-08-19 15:52:51,674 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0511s with status 200
+2025-08-19 15:52:51,682 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0056s with status 200
+2025-08-19 15:52:51,686 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:52:51,688 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0068s with status 200
+2025-08-19 15:52:51,692 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:52:51,705 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:52:51,706 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0162s with status 200
+2025-08-19 15:52:51,707 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0165s with status 200
+2025-08-19 15:52:51,710 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:52:51,711 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0028s with status 200
+2025-08-19 15:52:55,253 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0084s with status 200
+2025-08-19 15:52:55,315 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0610s with status 200
+2025-08-19 15:52:55,318 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:52:55,328 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0699s with status 200
+2025-08-19 15:52:55,332 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:52:55,333 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0053s with status 200
+2025-08-19 15:52:55,339 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:52:55,343 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:52:55,346 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0102s with status 200
+2025-08-19 15:52:55,347 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0097s with status 200
+2025-08-19 15:53:06,850 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0190s with status 200
+2025-08-19 15:53:06,860 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:53:06,862 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0076s with status 200
+2025-08-19 15:53:06,862 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0076s with status 200
+2025-08-19 15:53:06,867 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:53:06,869 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:53:06,870 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0049s with status 200
+2025-08-19 15:53:06,870 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0050s with status 200
+2025-08-19 15:53:06,875 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:53:06,876 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0030s with status 200
+2025-08-19 15:54:42,192 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0115s with status 200
+2025-08-19 15:54:42,200 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0051s with status 200
+2025-08-19 15:54:42,202 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:54:42,204 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0045s with status 200
+2025-08-19 15:54:42,208 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:54:42,211 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:54:42,211 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0072s with status 200
+2025-08-19 15:54:42,212 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0032s with status 200
+2025-08-19 15:54:42,215 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:54:42,216 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0028s with status 200
+2025-08-19 15:55:13,184 - backend.api.main - INFO - OPTIONS /api/v1/register completed in 0.0008s with status 200
+2025-08-19 15:55:13,260 - backend.api.endpoints.auth - WARNING - Registration failed: Username already exists: admin
+2025-08-19 15:55:13,261 - backend.api.main - INFO - POST /api/v1/register completed in 0.0736s with status 400
+2025-08-19 15:55:18,269 - backend.api.endpoints.auth - INFO - User registered successfully: admin123 (ID: 2)
+2025-08-19 15:55:18,271 - backend.api.main - INFO - POST /api/v1/register completed in 0.4754s with status 201
+2025-08-19 15:55:18,279 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/Users/nguyenhuutan/Documents/Project-by-me/Movie-recommendation/venv/lib/python3.13/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-08-19 15:55:18,696 - backend.api.main - INFO - POST /api/v1/token completed in 0.4198s with status 200
+2025-08-19 15:55:18,717 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/trending completed in 0.0006s with status 200
+2025-08-19 15:55:18,718 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/trending completed in 0.0011s with status 200
+2025-08-19 15:55:18,738 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0171s with status 200
+2025-08-19 15:55:18,738 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0172s with status 200
+2025-08-19 15:55:18,741 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Action completed in 0.0004s with status 200
+2025-08-19 15:55:18,741 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Action completed in 0.0006s with status 200
+2025-08-19 15:55:18,744 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:55:18,746 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:55:18,747 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0056s with status 200
+2025-08-19 15:55:18,748 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0057s with status 200
+2025-08-19 15:55:18,751 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Comedy completed in 0.0008s with status 200
+2025-08-19 15:55:18,751 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Comedy completed in 0.0006s with status 200
+2025-08-19 15:55:18,754 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:55:18,755 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0034s with status 200
+2025-08-19 15:55:18,758 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:55:18,760 - backend.api.main - INFO - OPTIONS /api/v1/dashboard/personalized completed in 0.0004s with status 200
+2025-08-19 15:55:18,760 - backend.api.main - INFO - OPTIONS /api/v1/dashboard/personalized completed in 0.0006s with status 200
+2025-08-19 15:55:18,760 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0039s with status 200
+2025-08-19 15:55:18,773 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,774 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,779 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,780 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,781 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,781 - backend.api.main - INFO - GET /api/v1/dashboard/personalized completed in 0.0198s with status 200
+2025-08-19 15:55:18,787 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,788 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,790 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,791 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,792 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,792 - backend.api.main - INFO - GET /api/v1/dashboard/personalized completed in 0.0098s with status 200
+2025-08-19 15:55:20,349 - backend.api.main - INFO - OPTIONS /api/v1/users/2/history completed in 0.0010s with status 200
+2025-08-19 15:55:20,350 - backend.api.main - INFO - OPTIONS /api/v1/users/2/history completed in 0.0017s with status 200
+2025-08-19 15:55:20,366 - backend.api.main - INFO - GET /api/v1/users/2/history completed in 0.0112s with status 200
+2025-08-19 15:55:20,366 - backend.api.main - INFO - GET /api/v1/users/2/history completed in 0.0113s with status 200
+2025-08-19 15:55:41,643 - backend.api.main - INFO - OPTIONS /api/v1/users/2/reviews completed in 0.0006s with status 200
+2025-08-19 15:55:41,660 - backend.api.main - INFO - GET /api/v1/users/2/reviews completed in 0.0130s with status 200
+2025-08-19 15:55:45,307 - backend.api.main - INFO - OPTIONS /api/v1/lists/watchlater completed in 0.0004s with status 200
+2025-08-19 15:55:45,323 - backend.api.main - INFO - GET /api/v1/lists/watchlater completed in 0.0131s with status 200
+2025-08-19 15:55:49,506 - backend.api.main - INFO - OPTIONS /api/v1/lists/favorites completed in 0.0004s with status 200
+2025-08-19 15:55:49,517 - backend.api.main - INFO - GET /api/v1/lists/favorites completed in 0.0084s with status 200
+2025-08-19 15:55:50,891 - backend.api.main - INFO - OPTIONS /api/v1/lists/friends completed in 0.0008s with status 200
+2025-08-19 15:55:50,892 - backend.api.main - INFO - OPTIONS /api/v1/lists/friends/requests completed in 0.0012s with status 200
+2025-08-19 15:55:50,916 - backend.api.main - INFO - GET /api/v1/lists/friends completed in 0.0223s with status 200
+2025-08-19 15:55:50,918 - backend.api.main - INFO - GET /api/v1/lists/friends/requests completed in 0.0239s with status 200
+2025-08-19 15:55:54,092 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0009s with status 200
+2025-08-19 15:55:54,092 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0011s with status 200
+2025-08-19 15:55:54,119 - backend.api.main - INFO - GET /api/v1/lists/preferences completed in 0.0253s with status 200
+2025-08-19 15:55:54,126 - backend.api.main - INFO - GET /api/v1/lists/preferences completed in 0.0047s with status 200
+2025-08-19 15:56:39,694 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/trending completed in 0.0028s with status 200
+2025-08-19 15:56:39,697 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/trending completed in 0.0075s with status 200
+2025-08-19 15:56:39,718 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0186s with status 200
+2025-08-19 15:56:39,728 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Action completed in 0.0066s with status 200
+2025-08-19 15:56:39,729 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0092s with status 200
+2025-08-19 15:56:39,734 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:56:39,736 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Action completed in 0.0005s with status 200
+2025-08-19 15:56:39,737 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0063s with status 200
+2025-08-19 15:56:39,741 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:56:39,743 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Comedy completed in 0.0004s with status 200
+2025-08-19 15:56:39,744 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0047s with status 200
+2025-08-19 15:56:39,747 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:56:39,749 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Comedy completed in 0.0004s with status 200
+2025-08-19 15:56:39,749 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0042s with status 200
+2025-08-19 15:56:39,752 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:56:39,755 - backend.api.main - INFO - OPTIONS /api/v1/dashboard/personalized completed in 0.0008s with status 200
+2025-08-19 15:56:39,755 - backend.api.main - INFO - OPTIONS /api/v1/dashboard/personalized completed in 0.0011s with status 200
+2025-08-19 15:56:39,756 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0059s with status 200
+2025-08-19 15:56:39,765 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,766 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,768 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,769 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,769 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,770 - backend.api.main - INFO - GET /api/v1/dashboard/personalized completed in 0.0113s with status 200
+2025-08-19 15:56:39,775 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,776 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,778 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,779 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,779 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,780 - backend.api.main - INFO - GET /api/v1/dashboard/personalized completed in 0.0076s with status 200
+2025-08-19 15:56:42,279 - backend.api.main - INFO - OPTIONS /api/v1/users/2/history completed in 0.0008s with status 200
+2025-08-19 15:56:42,279 - backend.api.main - INFO - OPTIONS /api/v1/users/2/history completed in 0.0013s with status 200
+2025-08-19 15:56:42,286 - backend.api.main - INFO - GET /api/v1/users/2/history completed in 0.0048s with status 200
+2025-08-19 15:56:42,292 - backend.api.main - INFO - GET /api/v1/users/2/history completed in 0.0040s with status 200
+2025-08-19 15:56:43,291 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0009s with status 200
+2025-08-19 15:56:43,292 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0012s with status 200
+2025-08-19 15:56:43,298 - backend.api.main - INFO - GET /api/v1/lists/preferences completed in 0.0051s with status 200
+2025-08-19 15:56:43,304 - backend.api.main - INFO - GET /api/v1/lists/preferences completed in 0.0044s with status 200
+2025-08-19 15:56:55,978 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0004s with status 200
+2025-08-19 15:56:56,005 - backend.api.main - INFO - PUT /api/v1/lists/preferences completed in 0.0240s with status 200

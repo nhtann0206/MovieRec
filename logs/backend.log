@@ -1,0 +1,241 @@
+2025-08-19 15:52:33,286 - backend.database.connection - INFO - Database engine created successfully
+2025-08-19 15:52:33,782 - __main__ - INFO - Initializing database...
+2025-08-19 15:52:33,892 - backend.database.connection - INFO - Database tables created successfully
+2025-08-19 15:52:33,892 - __main__ - INFO - Database initialization completed
+2025-08-19 15:52:33,893 - __main__ - INFO - Starting API server on port 8000...
+INFO:     Started server process [44421]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2025-08-19 15:52:51,674 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0511s with status 200
+INFO:     127.0.0.1:58440 - "GET /api/v1/recommendations/trending?_cb=1755593571602&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:52:51,682 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0056s with status 200
+INFO:     127.0.0.1:58440 - "GET /api/v1/recommendations/trending?_cb=1755593571602&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:52:51,686 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:52:51,688 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0068s with status 200
+INFO:     127.0.0.1:58445 - "GET /api/v1/recommendations/genre/Action?_cb=1755593571676&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:52:51,692 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:52:51,705 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:52:51,706 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0162s with status 200
+INFO:     127.0.0.1:58440 - "GET /api/v1/recommendations/genre/Action?_cb=1755593571688&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:52:51,707 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0165s with status 200
+INFO:     127.0.0.1:58445 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593571689&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:52:51,710 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:52:51,711 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0028s with status 200
+INFO:     127.0.0.1:58445 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593571707&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:52:55,253 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0084s with status 200
+INFO:     127.0.0.1:58449 - "GET /api/v1/recommendations/trending?_cb=1755593575239&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:52:55,315 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0610s with status 200
+INFO:     127.0.0.1:58449 - "GET /api/v1/recommendations/trending?_cb=1755593575239&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:52:55,318 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:52:55,328 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0699s with status 200
+INFO:     127.0.0.1:58453 - "GET /api/v1/recommendations/genre/Action?_cb=1755593575254&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:52:55,332 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:52:55,333 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0053s with status 200
+INFO:     127.0.0.1:58449 - "GET /api/v1/recommendations/genre/Action?_cb=1755593575327&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:52:55,339 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:52:55,343 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:52:55,346 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0102s with status 200
+INFO:     127.0.0.1:58453 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593575333&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:52:55,347 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0097s with status 200
+INFO:     127.0.0.1:58449 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593575336&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:53:06,850 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0190s with status 200
+INFO:     127.0.0.1:58465 - "GET /api/v1/recommendations/trending?_cb=1755593586818&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:53:06,860 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:53:06,862 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0076s with status 200
+INFO:     127.0.0.1:58465 - "GET /api/v1/recommendations/trending?_cb=1755593586818&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:53:06,862 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0076s with status 200
+INFO:     127.0.0.1:58469 - "GET /api/v1/recommendations/genre/Action?_cb=1755593586853&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:53:06,867 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:53:06,869 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:53:06,870 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0049s with status 200
+INFO:     127.0.0.1:58469 - "GET /api/v1/recommendations/genre/Action?_cb=1755593586864&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:53:06,870 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0050s with status 200
+INFO:     127.0.0.1:58465 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593586864&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:53:06,875 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:53:06,876 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0030s with status 200
+INFO:     127.0.0.1:58465 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593586871&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:54:42,192 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0115s with status 200
+INFO:     127.0.0.1:58542 - "GET /api/v1/recommendations/trending?_cb=1755593682171&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:54:42,200 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0051s with status 200
+INFO:     127.0.0.1:58542 - "GET /api/v1/recommendations/trending?_cb=1755593682171&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:54:42,202 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:54:42,204 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0045s with status 200
+INFO:     127.0.0.1:58544 - "GET /api/v1/recommendations/genre/Action?_cb=1755593682195&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:54:42,208 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:54:42,211 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:54:42,211 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0072s with status 200
+INFO:     127.0.0.1:58542 - "GET /api/v1/recommendations/genre/Action?_cb=1755593682203&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:54:42,212 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0032s with status 200
+INFO:     127.0.0.1:58544 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593682205&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:54:42,215 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:54:42,216 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0028s with status 200
+INFO:     127.0.0.1:58542 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593682212&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:13,184 - backend.api.main - INFO - OPTIONS /api/v1/register completed in 0.0008s with status 200
+INFO:     127.0.0.1:58571 - "OPTIONS /api/v1/register HTTP/1.1" 200 OK
+2025-08-19 15:55:13,260 - backend.api.endpoints.auth - WARNING - Registration failed: Username already exists: admin
+2025-08-19 15:55:13,261 - backend.api.main - INFO - POST /api/v1/register completed in 0.0736s with status 400
+INFO:     127.0.0.1:58571 - "POST /api/v1/register HTTP/1.1" 400 Bad Request
+2025-08-19 15:55:18,269 - backend.api.endpoints.auth - INFO - User registered successfully: admin123 (ID: 2)
+2025-08-19 15:55:18,271 - backend.api.main - INFO - POST /api/v1/register completed in 0.4754s with status 201
+INFO:     127.0.0.1:58580 - "POST /api/v1/register HTTP/1.1" 201 Created
+2025-08-19 15:55:18,279 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/Users/nguyenhuutan/Documents/Project-by-me/Movie-recommendation/venv/lib/python3.13/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-08-19 15:55:18,696 - backend.api.main - INFO - POST /api/v1/token completed in 0.4198s with status 200
+INFO:     127.0.0.1:58580 - "POST /api/v1/token HTTP/1.1" 200 OK
+2025-08-19 15:55:18,717 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/trending completed in 0.0006s with status 200
+INFO:     127.0.0.1:58580 - "OPTIONS /api/v1/recommendations/trending?_cb=1755593718704&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,718 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/trending completed in 0.0011s with status 200
+INFO:     127.0.0.1:58582 - "OPTIONS /api/v1/recommendations/trending?_cb=1755593718705&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,738 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0171s with status 200
+INFO:     127.0.0.1:58580 - "GET /api/v1/recommendations/trending?_cb=1755593718704&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,738 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0172s with status 200
+INFO:     127.0.0.1:58582 - "GET /api/v1/recommendations/trending?_cb=1755593718705&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,741 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Action completed in 0.0004s with status 200
+INFO:     127.0.0.1:58582 - "OPTIONS /api/v1/recommendations/genre/Action?_cb=1755593718739&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,741 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Action completed in 0.0006s with status 200
+INFO:     127.0.0.1:58580 - "OPTIONS /api/v1/recommendations/genre/Action?_cb=1755593718740&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,744 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:55:18,746 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:55:18,747 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0056s with status 200
+INFO:     127.0.0.1:58584 - "GET /api/v1/recommendations/genre/Action?_cb=1755593718739&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,748 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0057s with status 200
+INFO:     127.0.0.1:58582 - "GET /api/v1/recommendations/genre/Action?_cb=1755593718740&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,751 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Comedy completed in 0.0008s with status 200
+INFO:     127.0.0.1:58582 - "OPTIONS /api/v1/recommendations/genre/Comedy?_cb=1755593718749&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,751 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Comedy completed in 0.0006s with status 200
+INFO:     127.0.0.1:58584 - "OPTIONS /api/v1/recommendations/genre/Comedy?_cb=1755593718749&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,754 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:55:18,755 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0034s with status 200
+INFO:     127.0.0.1:58580 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593718749&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,758 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:55:18,760 - backend.api.main - INFO - OPTIONS /api/v1/dashboard/personalized completed in 0.0004s with status 200
+INFO:     127.0.0.1:58584 - "OPTIONS /api/v1/dashboard/personalized?_cb=1755593718758 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,760 - backend.api.main - INFO - OPTIONS /api/v1/dashboard/personalized completed in 0.0006s with status 200
+INFO:     127.0.0.1:58582 - "OPTIONS /api/v1/dashboard/personalized?_cb=1755593718758 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,760 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0039s with status 200
+INFO:     127.0.0.1:58580 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593718749&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,773 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,774 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,779 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,780 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,781 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,781 - backend.api.main - INFO - GET /api/v1/dashboard/personalized completed in 0.0198s with status 200
+INFO:     127.0.0.1:58584 - "GET /api/v1/dashboard/personalized?_cb=1755593718758 HTTP/1.1" 200 OK
+2025-08-19 15:55:18,787 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,788 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,790 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,791 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,792 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:55:18,792 - backend.api.main - INFO - GET /api/v1/dashboard/personalized completed in 0.0098s with status 200
+INFO:     127.0.0.1:58584 - "GET /api/v1/dashboard/personalized?_cb=1755593718758 HTTP/1.1" 200 OK
+2025-08-19 15:55:20,349 - backend.api.main - INFO - OPTIONS /api/v1/users/2/history completed in 0.0010s with status 200
+INFO:     127.0.0.1:58595 - "OPTIONS /api/v1/users/2/history?_cb=1755593720342 HTTP/1.1" 200 OK
+2025-08-19 15:55:20,350 - backend.api.main - INFO - OPTIONS /api/v1/users/2/history completed in 0.0017s with status 200
+INFO:     127.0.0.1:58596 - "OPTIONS /api/v1/users/2/history?_cb=1755593720343 HTTP/1.1" 200 OK
+2025-08-19 15:55:20,366 - backend.api.main - INFO - GET /api/v1/users/2/history completed in 0.0112s with status 200
+INFO:     127.0.0.1:58595 - "GET /api/v1/users/2/history?_cb=1755593720342 HTTP/1.1" 200 OK
+2025-08-19 15:55:20,366 - backend.api.main - INFO - GET /api/v1/users/2/history completed in 0.0113s with status 200
+INFO:     127.0.0.1:58599 - "GET /api/v1/users/2/history?_cb=1755593720343 HTTP/1.1" 200 OK
+2025-08-19 15:55:41,643 - backend.api.main - INFO - OPTIONS /api/v1/users/2/reviews completed in 0.0006s with status 200
+INFO:     127.0.0.1:58626 - "OPTIONS /api/v1/users/2/reviews?_cb=1755593741637 HTTP/1.1" 200 OK
+2025-08-19 15:55:41,660 - backend.api.main - INFO - GET /api/v1/users/2/reviews completed in 0.0130s with status 200
+INFO:     127.0.0.1:58626 - "GET /api/v1/users/2/reviews?_cb=1755593741637 HTTP/1.1" 200 OK
+2025-08-19 15:55:45,307 - backend.api.main - INFO - OPTIONS /api/v1/lists/watchlater completed in 0.0004s with status 200
+INFO:     127.0.0.1:58630 - "OPTIONS /api/v1/lists/watchlater?_cb=1755593745303 HTTP/1.1" 200 OK
+2025-08-19 15:55:45,323 - backend.api.main - INFO - GET /api/v1/lists/watchlater completed in 0.0131s with status 200
+INFO:     127.0.0.1:58630 - "GET /api/v1/lists/watchlater?_cb=1755593745303 HTTP/1.1" 200 OK
+2025-08-19 15:55:49,506 - backend.api.main - INFO - OPTIONS /api/v1/lists/favorites completed in 0.0004s with status 200
+INFO:     127.0.0.1:58630 - "OPTIONS /api/v1/lists/favorites?_cb=1755593749503 HTTP/1.1" 200 OK
+2025-08-19 15:55:49,517 - backend.api.main - INFO - GET /api/v1/lists/favorites completed in 0.0084s with status 200
+INFO:     127.0.0.1:58632 - "GET /api/v1/lists/favorites?_cb=1755593749503 HTTP/1.1" 200 OK
+2025-08-19 15:55:50,891 - backend.api.main - INFO - OPTIONS /api/v1/lists/friends completed in 0.0008s with status 200
+INFO:     127.0.0.1:58641 - "OPTIONS /api/v1/lists/friends?_cb=1755593750886 HTTP/1.1" 200 OK
+2025-08-19 15:55:50,892 - backend.api.main - INFO - OPTIONS /api/v1/lists/friends/requests completed in 0.0012s with status 200
+INFO:     127.0.0.1:58643 - "OPTIONS /api/v1/lists/friends/requests?_cb=1755593750886 HTTP/1.1" 200 OK
+2025-08-19 15:55:50,916 - backend.api.main - INFO - GET /api/v1/lists/friends completed in 0.0223s with status 200
+INFO:     127.0.0.1:58641 - "GET /api/v1/lists/friends?_cb=1755593750886 HTTP/1.1" 200 OK
+2025-08-19 15:55:50,918 - backend.api.main - INFO - GET /api/v1/lists/friends/requests completed in 0.0239s with status 200
+INFO:     127.0.0.1:58645 - "GET /api/v1/lists/friends/requests?_cb=1755593750886 HTTP/1.1" 200 OK
+2025-08-19 15:55:54,092 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0009s with status 200
+INFO:     127.0.0.1:58645 - "OPTIONS /api/v1/lists/preferences?_cb=1755593754088 HTTP/1.1" 200 OK
+2025-08-19 15:55:54,092 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0011s with status 200
+INFO:     127.0.0.1:58641 - "OPTIONS /api/v1/lists/preferences?_cb=1755593754088 HTTP/1.1" 200 OK
+2025-08-19 15:55:54,119 - backend.api.main - INFO - GET /api/v1/lists/preferences completed in 0.0253s with status 200
+INFO:     127.0.0.1:58643 - "GET /api/v1/lists/preferences?_cb=1755593754088 HTTP/1.1" 200 OK
+2025-08-19 15:55:54,126 - backend.api.main - INFO - GET /api/v1/lists/preferences completed in 0.0047s with status 200
+INFO:     127.0.0.1:58643 - "GET /api/v1/lists/preferences?_cb=1755593754088 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,694 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/trending completed in 0.0028s with status 200
+INFO:     127.0.0.1:58687 - "OPTIONS /api/v1/recommendations/trending?_cb=1755593799681&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,697 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/trending completed in 0.0075s with status 200
+INFO:     127.0.0.1:58688 - "OPTIONS /api/v1/recommendations/trending?_cb=1755593799681&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,718 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0186s with status 200
+INFO:     127.0.0.1:58687 - "GET /api/v1/recommendations/trending?_cb=1755593799681&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,728 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Action completed in 0.0066s with status 200
+INFO:     127.0.0.1:58688 - "OPTIONS /api/v1/recommendations/genre/Action?_cb=1755593799719&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,729 - backend.api.main - INFO - GET /api/v1/recommendations/trending completed in 0.0092s with status 200
+INFO:     127.0.0.1:58687 - "GET /api/v1/recommendations/trending?_cb=1755593799681&limit=20 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,734 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:56:39,736 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Action completed in 0.0005s with status 200
+INFO:     127.0.0.1:58687 - "OPTIONS /api/v1/recommendations/genre/Action?_cb=1755593799731&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,737 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0063s with status 200
+INFO:     127.0.0.1:58692 - "GET /api/v1/recommendations/genre/Action?_cb=1755593799719&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,741 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Action, using fallback method
+2025-08-19 15:56:39,743 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Comedy completed in 0.0004s with status 200
+INFO:     127.0.0.1:58692 - "OPTIONS /api/v1/recommendations/genre/Comedy?_cb=1755593799739&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,744 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Action completed in 0.0047s with status 200
+INFO:     127.0.0.1:58688 - "GET /api/v1/recommendations/genre/Action?_cb=1755593799731&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,747 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:56:39,749 - backend.api.main - INFO - OPTIONS /api/v1/recommendations/genre/Comedy completed in 0.0004s with status 200
+INFO:     127.0.0.1:58688 - "OPTIONS /api/v1/recommendations/genre/Comedy?_cb=1755593799745&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,749 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0042s with status 200
+INFO:     127.0.0.1:58687 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593799739&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,752 - backend.api.endpoints.recommendations - INFO - No movies found for genre: Comedy, using fallback method
+2025-08-19 15:56:39,755 - backend.api.main - INFO - OPTIONS /api/v1/dashboard/personalized completed in 0.0008s with status 200
+INFO:     127.0.0.1:58687 - "OPTIONS /api/v1/dashboard/personalized?_cb=1755593799752 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,755 - backend.api.main - INFO - OPTIONS /api/v1/dashboard/personalized completed in 0.0011s with status 200
+INFO:     127.0.0.1:58688 - "OPTIONS /api/v1/dashboard/personalized?_cb=1755593799752 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,756 - backend.api.main - INFO - GET /api/v1/recommendations/genre/Comedy completed in 0.0059s with status 200
+INFO:     127.0.0.1:58692 - "GET /api/v1/recommendations/genre/Comedy?_cb=1755593799745&limit=15 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,765 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,766 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,768 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,769 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,769 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,770 - backend.api.main - INFO - GET /api/v1/dashboard/personalized completed in 0.0113s with status 200
+INFO:     127.0.0.1:58694 - "GET /api/v1/dashboard/personalized?_cb=1755593799752 HTTP/1.1" 200 OK
+2025-08-19 15:56:39,775 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,776 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,778 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,779 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,779 - backend.recommender.hybrid_recommender - WARNING - No movies found in database
+2025-08-19 15:56:39,780 - backend.api.main - INFO - GET /api/v1/dashboard/personalized completed in 0.0076s with status 200
+INFO:     127.0.0.1:58694 - "GET /api/v1/dashboard/personalized?_cb=1755593799752 HTTP/1.1" 200 OK
+2025-08-19 15:56:42,279 - backend.api.main - INFO - OPTIONS /api/v1/users/2/history completed in 0.0008s with status 200
+INFO:     127.0.0.1:58700 - "OPTIONS /api/v1/users/2/history?_cb=1755593802273 HTTP/1.1" 200 OK
+2025-08-19 15:56:42,279 - backend.api.main - INFO - OPTIONS /api/v1/users/2/history completed in 0.0013s with status 200
+INFO:     127.0.0.1:58701 - "OPTIONS /api/v1/users/2/history?_cb=1755593802273 HTTP/1.1" 200 OK
+2025-08-19 15:56:42,286 - backend.api.main - INFO - GET /api/v1/users/2/history completed in 0.0048s with status 200
+INFO:     127.0.0.1:58700 - "GET /api/v1/users/2/history?_cb=1755593802273 HTTP/1.1" 200 OK
+2025-08-19 15:56:42,292 - backend.api.main - INFO - GET /api/v1/users/2/history completed in 0.0040s with status 200
+INFO:     127.0.0.1:58700 - "GET /api/v1/users/2/history?_cb=1755593802273 HTTP/1.1" 200 OK
+2025-08-19 15:56:43,291 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0009s with status 200
+INFO:     127.0.0.1:58700 - "OPTIONS /api/v1/lists/preferences?_cb=1755593803287 HTTP/1.1" 200 OK
+2025-08-19 15:56:43,292 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0012s with status 200
+INFO:     127.0.0.1:58701 - "OPTIONS /api/v1/lists/preferences?_cb=1755593803287 HTTP/1.1" 200 OK
+2025-08-19 15:56:43,298 - backend.api.main - INFO - GET /api/v1/lists/preferences completed in 0.0051s with status 200
+INFO:     127.0.0.1:58700 - "GET /api/v1/lists/preferences?_cb=1755593803287 HTTP/1.1" 200 OK
+2025-08-19 15:56:43,304 - backend.api.main - INFO - GET /api/v1/lists/preferences completed in 0.0044s with status 200
+INFO:     127.0.0.1:58700 - "GET /api/v1/lists/preferences?_cb=1755593803287 HTTP/1.1" 200 OK
+2025-08-19 15:56:55,978 - backend.api.main - INFO - OPTIONS /api/v1/lists/preferences completed in 0.0004s with status 200
+INFO:     127.0.0.1:58713 - "OPTIONS /api/v1/lists/preferences HTTP/1.1" 200 OK
+2025-08-19 15:56:56,005 - backend.api.main - INFO - PUT /api/v1/lists/preferences completed in 0.0240s with status 200
+INFO:     127.0.0.1:58713 - "PUT /api/v1/lists/preferences HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [44421]

@@ -1,0 +1,34 @@
+# API and web framework
+fastapi>=0.104.0
+uvicorn>=0.23.2
+pydantic>=2.4.2
+pydantic-settings>=2.0.3  # Add this for BaseSettings
+email-validator>=2.0.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+pgvector>=0.2.3  # Add pgvector package
+alembic>=1.10.0
+sqlalchemy_utils>=0.41.1
+
+# Google APIs
+google-generativeai>=0.3.1  # Make sure this is installed
+
+# Security
+python-jose>=3.3.0
+passlib>=1.7.4
+bcrypt>=4.0.1
+python-multipart>=0.0.6
+
+# Utils
+requests>=2.31.0
+numpy>=1.24.0
+python-dotenv>=1.0.0
+
+# Retry logic
+tenacity>=8.0.0
+
+# Testing
+pytest>=7.3.1
+httpx>=0.24.1
